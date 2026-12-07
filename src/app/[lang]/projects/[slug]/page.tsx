@@ -124,7 +124,7 @@ export default async function ProjectPage({ params }: Params) {
                 {project.deliverables.map((d) => <li key={d} className="label border border-cream/20 px-3 py-2 text-cream/70">{d}</li>)}
               </ul>
             ) : null}
-            {drive && <div className="mt-8"><DriveDiagrams url={drive.url} folderId={drive.folderId} title={project.title} t={pt} /></div>}
+            {drive && <div className="mt-8"><DriveDiagrams url={drive.url} t={pt} /></div>}
             {a.diagrams.length > 0 ? (
               <div className="mt-10">
                 <DiagramViewer t={pt} title={project.title} items={a.diagrams.map((d) => ({ src: d.src, size: a.sizes[d.src], label: (NAMES[d.key] ?? d.key) + (d.suffix ? " — " + d.suffix : "") }))} />
