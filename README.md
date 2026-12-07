@@ -31,3 +31,12 @@
 ## Beberapa layar mobile
 Taruh beberapa file di folder project: `mobile.webp` atau `mobile-<nama>.webp` (mis. `mobile-dashboard.webp`, `mobile-login.webp`).
 Jika ada lebih dari satu, muncul tombol pilihan di bawah bingkai ponsel (Dashboard / Login). Label `login` & `dashboard` sudah diterjemahkan.
+
+## Diagram perancangan (UML, ERD, LRS)
+Taruh gambar di `public/images/projects/<folder>/diagrams/` dengan nama:
+`use-case.webp`, `activity.webp`, `sequence.webp`, `class.webp`, `erd.webp`, `erd-to-lrs.webp`, `lrs.webp`
+(boleh lebih dari satu per jenis: `activity-login.webp`, `activity-pembayaran.webp`). Tab diagram muncul otomatis di halaman detail project.
+
+## Link Google Drive untuk diagram
+Di `src/data/projects.ts`, buka komentar `// diagramsUrl: ...` pada project dan isi dengan link folder Drive.
+Folder harus dibagikan "Siapa saja yang memiliki link → Viewer", kalau tidak pengunjung akan diminta akses.

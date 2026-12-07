@@ -32,7 +32,7 @@ export default async function AboutPage({ params }: P) {
           <h1 className="display h-xl mt-6">{profile.name}<span className="text-lime">.</span></h1>
           <p className="serif mt-10 text-[clamp(1.4rem,2.3vw,2rem)] leading-snug text-cream/90">{profile.bio}</p>
           <div className="mt-10 flex flex-wrap items-center gap-4">
-            {profile.resumeUrl && <ArrowLink href={profile.resumeUrl} external>{t.resume}</ArrowLink>}
+            {profile.resumeUrl && <ArrowLink href={profile.resumeUrl} download={profile.resumeUrl.split("/").pop()}>{t.resume}</ArrowLink>}
             <ArrowLink href="/contact" lang={lang} variant="outline">{t.touch}</ArrowLink>
           </div>
         </div>

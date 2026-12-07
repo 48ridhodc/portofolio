@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { imageSize } from "image-size";
-import type { ImgSize, MobileShot, Project, ProjectAssets } from "@/types";
+import type { DiagramShot, ImgSize, MobileShot, Project, ProjectAssets } from "@/types";
 
 const PUBLIC = path.join(process.cwd(), "public");
 const has = (p: string) => fs.existsSync(path.join(PUBLIC, p));
@@ -38,9 +38,19 @@ export function getProjectAssets(project: Project): ProjectAssets {
       .sort((a, b) => (a.key === "" ? -1 : b.key === "" ? 1 : a.key.localeCompare(b.key)));
   } catch {}
   const mobile = mobiles[0]?.src ?? null;
+  // diagrams/use-case.webp, activity.webp, sequence.webp, class.webp, erd.webp, erd-to-lrs.webp, lrs.webp (+ optional -suffix)
+  const ORDER = ["use-case", "activity", "sequence", "class", "erd", "erd-to-lrs", "lrs"];
+  let diagrams: DiagramShot[] = [];
+  try {
+    diagrams = fs.readdirSync(path.join(PUBLIC, base, "diagrams"))
+      .map((f) => /^(use-case|activity|sequence|class|erd-to-lrs|erd|lrs)(?:-([a-z0-9-]+))?\.(?:webp|png|jpe?g)$/i.exec(f))
+      .filter((m): m is RegExpExecArray => !!m)
+      .map((m) => ({ src: `${base}/diagrams/${m[0]}`, key: m[1].toLowerCase(), suffix: m[2]?.replace(/-/g, " ") }))
+      .sort((a, b) => ORDER.indexOf(a.key) - ORDER.indexOf(b.key) || (a.suffix ?? "").localeCompare(b.suffix ?? ""));
+  } catch {}
   const sizes: Record<string, ImgSize> = {};
-  for (const p of [cover, desktop, tablet, ...mobiles.map((m) => m.src), ...gallery]) {
+  for (const p of [cover, desktop, tablet, ...mobiles.map((m) => m.src), ...diagrams.map((d) => d.src), ...gallery]) {
     if (p && !sizes[p]) { const s = measure(p); if (s) sizes[p] = s; }
   }
-  return { cover, desktop, tablet, mobile, mobiles, gallery, sizes };
+  return { cover, desktop, tablet, mobile, mobiles, diagrams, gallery, sizes };
 }

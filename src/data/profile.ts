@@ -4,10 +4,10 @@ import type { L, Locale, Social } from "@/types";
 const base = {
   name: "Ridho Dwi Cahyo",
   monogram: "RDC",
-  location: "Indonesia",
-  email: "ridho.dwi.cahyo@gmail.com",
+  location: "Tangerang Selatan, Indonesia",
+  email: "ridho.dwi.cahyo.484@gmail.com",
   /** Put a file in /public (e.g. /cv-ridho.pdf) and set the path to enable the download button. */
-  resumeUrl: "/cv-ridho.pdf" as string | undefined,
+  resumeUrl: undefined as string | undefined,
   /** Add real profiles only — an empty list hides the links. */
   socials: [
     // { label: "GitHub", href: "https://github.com/username" },
@@ -25,45 +25,51 @@ const base = {
 };
 
 const text = {
-  title: { en: "Web Developer", id: "Web Developer" } as L,
+  title: { en: "Web Developer & System Analyst", id: "Web Developer & System Analyst" } as L,
   bio: {
-    en: "S1 Information Systems graduate from Universitas Pamulang with a GPA of 3.69 and a vocational background in Computer Network Engineering. Holds a BNSP Network Administrator Competency Certificate, with skills in computer network troubleshooting, IT equipment installation and maintenance, database management, and web application development using PHP, JavaScript, Laravel, and MySQL. Experienced in operations, data administration, inventory management, and POS systems. Meticulous, adaptable, and highly motivated to grow in information technology.",
-    id: "Lulusan S1 Sistem Informasi Universitas Pamulang dengan IPK 3,69 dan latar belakang pendidikan SMK Teknik Jaringan Komputer. Memiliki Sertifikat Kompetensi Network Administrator BNSP serta kemampuan dalam troubleshooting jaringan komputer, instalasi dan pemeliharaan perangkat IT, pengelolaan database, dan pengembangan aplikasi berbasis web menggunakan PHP, JavaScript, Laravel, dan MySQL. Memiliki pengalaman kerja di bidang operasional, administrasi data, pengelolaan inventaris, dan penggunaan sistem POS. Teliti, adaptif, dan memiliki motivasi tinggi untuk mengembangkan kompetensi di bidang teknologi informasi.",
+    en: "S1 Information Systems graduate from Universitas Pamulang (GPA 3.69) with a vocational background in Computer Network Engineering. Experienced in running the full system development cycle on four Laravel and MySQL web applications — from requirements analysis and writing PRDs to system design with UML, database design (ERD, LRS) and structuring the application — using Agile Scrum and AI-assisted development. Holds a BNSP Network Administrator certification; meticulous, adaptable, and motivated to keep growing in information technology.",
+    id: "Lulusan S1 Sistem Informasi Universitas Pamulang (IPK 3,69) berlatar belakang SMK Teknik Jaringan Komputer. Berpengalaman menjalankan siklus pengembangan sistem pada empat aplikasi web berbasis Laravel dan MySQL, mulai dari analisis kebutuhan, penyusunan PRD, perancangan sistem dengan UML, perancangan database (ERD, LRS), hingga penyusunan struktur aplikasi, dengan metode Agile Scrum dan pengembangan berbantuan AI. Memiliki sertifikasi BNSP Network Administrator, teliti, adaptif, dan termotivasi untuk terus mengembangkan kompetensi di bidang teknologi informasi.",
   } as L,
   bioShort: {
-    en: "Information Systems graduate with a computer-network background — building web applications with Laravel, PHP, JavaScript, and MySQL.",
-    id: "S1 Sistem Informasi dengan latar belakang jaringan komputer — membangun aplikasi web dengan Laravel, PHP, JavaScript, dan MySQL.",
+    en: "Information Systems graduate with a computer-network background — analysing, designing and building web applications with Laravel and MySQL.",
+    id: "S1 Sistem Informasi dengan latar belakang jaringan komputer — menganalisis, merancang, dan membangun aplikasi web dengan Laravel dan MySQL.",
   } as L,
   principles: {
     en: [
       { title: "Meticulous", text: "Small details decide whether a system can be trusted." },
       { title: "Adaptable", text: "From networks and databases to web interfaces — learning whatever a project needs." },
-      { title: "Always growing", text: "Highly motivated to deepen skills in information technology." },
+      { title: "Always growing", text: "Motivated to keep deepening skills in information technology." },
     ],
     id: [
       { title: "Teliti", text: "Detail kecil menentukan apakah sebuah sistem bisa dipercaya." },
       { title: "Adaptif", text: "Dari jaringan, database, sampai antarmuka web — belajar apa pun yang dibutuhkan project." },
-      { title: "Terus berkembang", text: "Motivasi tinggi untuk memperdalam kompetensi di bidang teknologi informasi." },
+      { title: "Terus berkembang", text: "Termotivasi untuk terus memperdalam kompetensi di bidang teknologi informasi." },
     ],
   } as L<{ title: string; text: string }[]>,
   interests: {
-    en: ["Web application development", "Network administration", "Database management"],
-    id: ["Pengembangan aplikasi web", "Administrasi jaringan", "Pengelolaan database"],
+    en: ["Web application development", "System analysis & design (UML, ERD)", "Network administration"],
+    id: ["Pengembangan aplikasi web", "Analisis & perancangan sistem (UML, ERD)", "Administrasi jaringan"],
   } as L<string[]>,
   timeline: {
     en: [
-      { kind: "Education", title: "S1 Information Systems", place: "Universitas Pamulang", note: "GPA 3.69" },
-      { kind: "Certification", title: "Network Administrator", place: "BNSP", note: "Competency Certificate" },
-      { kind: "Work", title: "Operations & data administration", place: "Inventory management and POS systems", note: "" },
-      { kind: "Projects", title: "Four Laravel-based websites", place: "Education, transportation and business", note: "2025–2026" },
-      { kind: "Education", title: "SMK Computer Network Engineering", place: "Vocational high school", note: "" },
+      { kind: "Projects", title: "Four Laravel & MySQL systems", place: "Education, transportation and e-commerce", note: "2025–2026" },
+      { kind: "Education", title: "S1 Information Systems", place: "Universitas Pamulang · GPA 3.69", note: "Graduated 2026" },
+      { kind: "Certification", title: "Network Administrator", place: "BNSP Competency Certificate (LSP Universitas Pamulang)", note: "Jan 2026" },
+      { kind: "Work", title: "Motorcycle Delivery Driver Partner", place: "PT Astro Technologies Indonesia (Astro)", note: "Jun – Sep 2025" },
+      { kind: "Work", title: "Employee", place: "PT Inspirasi Bisnis Nusantara (Haus) — miniPOS, stock and inventory", note: "Jan – Apr 2024" },
+      { kind: "Work", title: "Warehouse Freelance", place: "J&T Express DC. Tekno — barcode scanning, package status", note: "Aug – Sep 2023" },
+      { kind: "Work", title: "Kitchen Helper", place: "Pastoz Pamulang", note: "May – Oct 2022" },
+      { kind: "Education", title: "Computer Network Engineering", place: "SMK Muhammadiyah 3 Tangsel", note: "2022" },
     ],
     id: [
-      { kind: "Pendidikan", title: "S1 Sistem Informasi", place: "Universitas Pamulang", note: "IPK 3,69" },
-      { kind: "Sertifikasi", title: "Network Administrator", place: "BNSP", note: "Sertifikat Kompetensi" },
-      { kind: "Pekerjaan", title: "Operasional & administrasi data", place: "Pengelolaan inventaris dan sistem POS", note: "" },
-      { kind: "Project", title: "Empat website berbasis Laravel", place: "Pendidikan, transportasi, dan bisnis", note: "2025–2026" },
-      { kind: "Pendidikan", title: "SMK Teknik Jaringan Komputer", place: "Sekolah menengah kejuruan", note: "" },
+      { kind: "Project", title: "Empat sistem Laravel & MySQL", place: "Pendidikan, transportasi, dan e-commerce", note: "2025–2026" },
+      { kind: "Pendidikan", title: "S1 Sistem Informasi", place: "Universitas Pamulang · IPK 3,69", note: "Lulus 2026" },
+      { kind: "Sertifikasi", title: "Network Administrator", place: "Sertifikat Kompetensi BNSP (LSP Universitas Pamulang)", note: "Jan 2026" },
+      { kind: "Pekerjaan", title: "Mitra Driver Motor", place: "PT Astro Technologies Indonesia (Astro)", note: "Jun – Sep 2025" },
+      { kind: "Pekerjaan", title: "Karyawan", place: "PT Inspirasi Bisnis Nusantara (Haus) — miniPOS, stok, dan inventaris", note: "Jan – Apr 2024" },
+      { kind: "Pekerjaan", title: "Freelance Gudang", place: "J&T Express DC. Tekno — pemindaian barcode, status paket", note: "Agu – Sep 2023" },
+      { kind: "Pekerjaan", title: "Helper Kitchen", place: "Pastoz Pamulang", note: "Mei – Okt 2022" },
+      { kind: "Pendidikan", title: "Teknik Jaringan Komputer", place: "SMK Muhammadiyah 3 Tangsel", note: "2022" },
     ],
   } as L<{ kind: string; title: string; place: string; note: string }[]>,
 };

@@ -13,6 +13,9 @@ import { MediaImage } from "@/components/ui/MediaImage";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { Reveal } from "@/components/animations/Reveal";
 import { BrowserMockup } from "@/components/projects/BrowserMockup";
+import { DriveDiagrams } from "@/components/projects/DriveDiagrams";
+import { parseDrive } from "@/lib/drive";
+import { DiagramViewer } from "@/components/projects/DiagramViewer";
 import { DeviceFrame } from "@/components/projects/DeviceFrame";
 import { ProjectGallery } from "@/components/projects/ProjectGallery";
 
@@ -40,6 +43,8 @@ export default async function ProjectPage({ params }: Params) {
   const next = projects[(i + 1) % projects.length];
   const iframeUrl = (await canEmbed(project.liveUrl)) ? project.liveUrl : undefined;
   const dev = process.env.NODE_ENV !== "production";
+  const drive = parseDrive(project.diagramsUrl);
+  const NAMES = (pt.diagramNames as Record<string, string>);
   const meta: [string, string][] = [[pt.year, project.year], [pt.role, project.role], [pt.category, project.category], [pt.stack, project.technologies.join(", ")]];
 
   return (
@@ -49,6 +54,7 @@ export default async function ProjectPage({ params }: Params) {
         <p className="label mt-10 text-lime">{project.number} — {project.category}</p>
         <h1 className="display h-xl mt-4 max-w-5xl">{project.title}</h1>
         <p className="serif mt-8 max-w-2xl text-[clamp(1.5rem,2.6vw,2.2rem)] leading-snug text-cream/85">{project.description}</p>
+        <p className="label mt-8 max-w-2xl text-cream/50">{pt.localNote}</p>
         {(project.liveUrl || project.githubUrl) && (
           <div className="mt-8 flex flex-wrap gap-3">
             {project.liveUrl && <ArrowLink href={project.liveUrl} external>{pt.live}</ArrowLink>}
@@ -74,6 +80,19 @@ export default async function ProjectPage({ params }: Params) {
         </div>
       </section>
 
+      {(project.features?.length || project.userRoles?.length) && (
+        <section className="wrap grid gap-10 border-t border-cream/15 py-20 md:grid-cols-12">
+          <h2 className="label text-cream/50 md:col-span-3">{pt.features}</h2>
+          <div className="grid gap-12 md:col-span-8 md:grid-cols-2">
+            <ul>{project.features?.map((f, n) => <li key={f} className="flex gap-4 border-b border-cream/10 py-4"><span className="label pt-1 text-lime">0{n + 1}</span><span>{f}</span></li>)}</ul>
+            <div>
+              <h3 className="label text-cream/50">{pt.roles}</h3>
+              <ul className="mt-4 flex flex-wrap gap-2">{project.userRoles?.map((r) => <li key={r} className="display border border-cream/30 px-4 py-2 text-xl">{r}</li>)}</ul>
+            </div>
+          </div>
+        </section>
+      )}
+
       <section className="wrap grid gap-10 border-t border-cream/15 py-20 md:grid-cols-12">
         <h2 className="label text-cream/50 md:col-span-3">{pt.process}</h2>
         <div className="md:col-span-8">
@@ -92,6 +111,28 @@ export default async function ProjectPage({ params }: Params) {
           {project.technologies.map((x) => <li key={x} className="display border border-cream/30 px-5 py-3 text-2xl">{x}</li>)}
         </ul>
       </section>
+
+      {(project.deliverables?.length || a.diagrams.length > 0 || drive) && (
+        <section className="wrap grid gap-10 border-t border-cream/15 py-20 md:grid-cols-12">
+          <div className="md:col-span-3">
+            <h2 className="label text-cream/50">{pt.design}</h2>
+            <p className="mt-3 text-sm text-cream/55">{pt.designIntro}</p>
+          </div>
+          <div className="md:col-span-9">
+            {project.deliverables?.length ? (
+              <ul aria-label={pt.deliverables} className="flex flex-wrap gap-2">
+                {project.deliverables.map((d) => <li key={d} className="label border border-cream/20 px-3 py-2 text-cream/70">{d}</li>)}
+              </ul>
+            ) : null}
+            {drive && <div className="mt-8"><DriveDiagrams url={drive.url} folderId={drive.folderId} title={project.title} t={pt} /></div>}
+            {a.diagrams.length > 0 ? (
+              <div className="mt-10">
+                <DiagramViewer t={pt} title={project.title} items={a.diagrams.map((d) => ({ src: d.src, size: a.sizes[d.src], label: (NAMES[d.key] ?? d.key) + (d.suffix ? " — " + d.suffix : "") }))} />
+              </div>
+            ) : dev && !drive ? <p className="label mt-8 text-coral">Dev note: add `diagramsUrl` (Google Drive folder) in data/projects.ts, or diagram images to public/images/projects/{project.assetDir}/diagrams/ (use-case.webp, activity.webp, sequence.webp, class.webp, erd.webp, erd-to-lrs.webp, lrs.webp)</p> : null}
+          </div>
+        </section>
+      )}
 
       <section className="on-cream bg-cream py-20 text-ink md:py-28">
         <div className="wrap">
